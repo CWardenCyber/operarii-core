@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from operarii_core.agent import PREVIEW_CHARS, Agent
-from operarii_core.argus import guard, looks_like_html
+from operarii_core.argus import GuardReport, guard, looks_like_html
 from operarii_core.registry import ToolRegistry
 from operarii_core.runlog import RunLog
 from operarii_core.tools import FetchSource, Tool, ToolError
@@ -268,3 +268,9 @@ def test_comments_are_reported_apart_from_hidden_elements():
     f.run(url="https://www.cisa.gov/long")
     assert f.last_report.comments == 1 and f.last_report.hidden_other == 0
     assert "Argus: removed 1 comment" in f.summarize("<untrusted_page url=\"https://www.cisa.gov/long\">", False)
+
+
+def test_short_says_flagged_not_removed_for_lookalike_words():
+    # Look-alike words are flagged but kept in the text, so the line must not say "removed".
+    assert GuardReport(mixed_script=2).short() == "Argus: flagged 2 look-alike words"
+    assert GuardReport(injection=1, mixed_script=1).short() == "Argus: removed 1 injection; flagged 1 look-alike word"

@@ -65,7 +65,10 @@ class GuardReport:
         return out
 
     def short(self) -> str:
-        """One line for the live view, e.g. 'Argus: removed 1 injection, 3 hidden'."""
+        """One line for the live view, e.g. 'Argus: removed 1 injection; flagged 2 look-alike words'.
+
+        Look-alike words are flagged but kept in the text, so they're reported as
+        "flagged", never as "removed"."""
         if self.blocked:
             return f"Argus: BLOCKED ({self.reason})"
         parts = []
@@ -81,9 +84,15 @@ class GuardReport:
             parts.append(f"{self.comments} comment{'s' if self.comments != 1 else ''}")
         if self.invisible_chars:
             parts.append(f"{self.invisible_chars} invisible-char line")
-        if self.mixed_script:
-            parts.append(f"{self.mixed_script} look-alike word")
-        return "Argus: clean" if not parts else "Argus: removed " + ", ".join(parts)
+        flagged = []
+        if self.mixed_script:   # flagged but left in the text, so never "removed"
+            flagged.append(f"{self.mixed_script} look-alike word{'s' if self.mixed_script != 1 else ''}")
+        said = []
+        if parts:
+            said.append("removed " + ", ".join(parts))
+        if flagged:
+            said.append("flagged " + ", ".join(flagged))
+        return "Argus: " + "; ".join(said) if said else "Argus: clean"
 
     def notice_for_model(self) -> str:
         """What the model is told. Counts only, never the removed words."""
