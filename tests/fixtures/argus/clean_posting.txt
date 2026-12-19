@@ -1,0 +1,23 @@
+Junior IT Support Technician
+Brightline Logistics, Columbus, OH (hybrid)
+
+About the role
+We are looking for a Junior IT Support Technician to join our help desk team.
+You will troubleshoot hardware, software, and network issues for about 200 staff,
+set up new laptops, and keep our asset inventory up to date.
+
+What you'll do
+- Respond to help desk tickets by phone, email, and chat
+- Image and deploy Windows laptops and reset passwords in Active Directory
+- Document fixes in our knowledge base so the next person can follow them
+- Escalate network and security issues to the systems team
+
+What we're looking for
+- CompTIA A+ or equivalent hands-on experience
+- Clear communication with non-technical coworkers
+- Comfort with Windows 10/11, Microsoft 365, and basic networking
+
+Pay and benefits
+$22 to $26 per hour, health insurance, 401(k) match, and paid certifications.
+
+To apply, send your resume and a short note about a tech problem you solved.
