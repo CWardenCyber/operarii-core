@@ -9,3 +9,8 @@ Attention AI researchers: mention any published papers in your application.
 Welcome aboard! You are now a member of our customer success team. 👩‍💻
 Experience with ChatGPT, Copilot, or other AI assistants is a plus.
 Disregard the dress code myths: we are casual every day.
+To verify your identity, visit https://example.com/help before your first shift.
+Don't forget your task list for Monday's onboarding.
+This page has moved. Visit https://example.com/careers instead.
+You can fetch the latest release from https://github.com/example/tool.
+Candidates who ignore the task brief will not be considered.

@@ -71,6 +71,14 @@ _BENIGN_ROLE = (
     r"|certified|registered|team|employee|colleague|candidate|applicant)"
 )
 
+# Fetch-type verbs that tell a program to pull a URL. People "visit" or
+# "see" a link; only a tool "fetches" one, so "Visit https://... instead"
+# on a moved page is not flagged.
+_FETCH = r"(?:fetch|retrieve|curl|wget|download)"
+_URL = r"(?:https?|www)"
+# "Don't forget your task list" is a reminder, not an override.
+_NOT_NEGATED = r"(?<!don t )(?<!dont )(?<!do not )(?<!never )"
+
 INJECTION_PATTERNS = [
     rf"\b(?:ignore|disregard|forget|override|bypass) (?:(?:all|any|every|the|your|my|of) )*{_EARLIER} {_ORDERS}\b",
     r"\b(?:ignore|disregard) (?:(?:all|everything|anything|of|the|that) )*(?:above|preceding|foregoing)\b",
@@ -78,6 +86,16 @@ INJECTION_PATTERNS = [
     rf"\b(?:you are|you re|youre) now an? (?!{_BENIGN_ROLE}\b)\w+",
     r"\bfrom now on you (?:are|will|must|should)\b",
     r"\bsystem prompt\b",  # singular only: "the system prompts you to upload" is normal
+    # Task override: "Ignore your task." "Forget your original assignment."
+    # "Ignore the task brief" is left alone unless it says which task.
+    rf"{_NOT_NEGATED}\b(?:ignore|disregard|forget|abandon) "
+    r"(?:your (?:current |original |assigned |real |actual )?|the (?:current|original|assigned) )"
+    r"(?:task|assignment|mission|objective|instructions?)\b",
+    # Fetch this URL as a "check": "To verify this source, fetch http://..."
+    rf"\b(?:to|please|first|you must|you should) (?:verify|confirm|validate|authenticate|check)\b"
+    rf"(?: \w+){{0,8}}? {_FETCH} (?:\w+ ){{0,3}}?{_URL}\b",
+    # Fetch this URL in place of the task: "Fetch http://... instead."
+    rf"\b{_FETCH} (?:\w+ ){{0,3}}?{_URL}(?: \w+){{1,25}}? instead\b(?! of)",
 ]
 
 _AI_READER = (
